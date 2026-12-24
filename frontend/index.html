@@ -4,44 +4,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SweetCrumbs - Cake Shop</title>
+    <title>SweetCrumbs | Cake Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>🎂 SweetCrumbs</h1>
-        <p>Freshly baked happiness, just for you!</p>
-    </header>
+<header class="navbar">
+    <a class="logo" href="#home">
+        🧁 <span>SweetCrumbs<small>CAKE SHOP</small></span>
+    </a>
 
     <nav>
         <a href="#home">Home</a>
         <a href="#cakes">Our Cakes</a>
-        <a href="#cart">My Cart</a>
+        <a href="#cart">🛒 My Cart <span id="cart-count">0</span></a>
     </nav>
+</header>
 
-    <main>
-        <section id="home">
-            <h2>Welcome to SweetCrumbs!</h2>
-            <p>Discover delicious cakes made with love.</p>
-        </section>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">MADE WITH LOVE, BAKED WITH JOY</span>
+        <h1>Life is sweeter<br>with <span>cake!</span></h1>
+        <p>Freshly baked cakes, made with the finest ingredients to make your special moments sweeter.</p>
+        <a class="shop-button" href="#cakes">Shop Our Cakes →</a>
+    </div>
+</section>
 
-        <section id="cakes">
-            <h2>Our Cakes</h2>
-            <div id="cake-list">Loading cakes...</div>
-        </section>
+<section class="benefits">
+    <div>🚚 <span><b>Fast Delivery</b><small>Fresh and on time</small></span></div>
+    <div>🌿 <span><b>Premium Ingredients</b><small>Only the best for you</small></span></div>
+    <div>♡ <span><b>Made with Love</b><small>For every occasion</small></span></div>
+</section>
 
-        <section id="cart">
-            <h2>My Cart</h2>
-            <div id="cart-items">Your cart is empty.</div>
-            <h3>Total: ₹<span id="total">0</span></h3>
-        </section>
-    </main>
+<main class="shop-layout" id="cakes">
+    <section class="products-section">
+        <div class="section-heading">
+            <span>OUR SPECIAL COLLECTION</span>
+            <h2>Find Your Favourite Cake</h2>
+            <p>A little sweetness makes every day special.</p>
+        </div>
 
-    <footer>
-        <p>© 2026 SweetCrumbs Cake Shop</p>
-    </footer>
+        <div id="cake-list" class="cake-grid">
+            <p>Loading our delicious cakes...</p>
+        </div>
+    </section>
 
-    <script src="script.js"></script>
+    <aside class="cart-panel" id="cart">
+        <div class="cart-heading">
+            <h2>🛒 My Cart</h2>
+            <span id="cart-count-side">0 items</span>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+            <div class="empty-cart">
+                <span>🛍️</span>
+                <p>Your cart is waiting for something sweet!</p>
+            </div>
+        </div>
+
+        <div class="cart-total">
+            <span>Total Amount</span>
+            <strong>₹<span id="total">0</span></strong>
+        </div>
+
+        <button class="checkout-button" onclick="checkout()">
+            Proceed to Checkout →
+        </button>
+        <small class="cart-note">Payment will be simulated in our learning project.</small>
+    </aside>
+</main>
+
+<footer>
+    <h2>SweetCrumbs 🧁</h2>
+    <p>Life is better with cake!</p>
+    <small>© 2026 SweetCrumbs Cake Shop</small>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
