@@ -15,6 +15,10 @@ body {
     color: #42251f;
 }
 
+button, input {
+    font: inherit;
+}
+
 .navbar {
     min-height: 78px;
     padding: 12px 7%;
@@ -43,7 +47,7 @@ body {
     display: block;
     font-family: 'DM Sans', sans-serif;
     font-size: 10px;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
     text-align: center;
 }
 
@@ -72,12 +76,12 @@ nav a {
     align-items: center;
     padding: 50px 8%;
     background:
-        linear-gradient(90deg, #fce0e4 0%, #fce0e4ee 40%, #fce0e400 100%),
+        linear-gradient(90deg, #fce0e4 0%, #fce0e4ee 45%, #fce0e400 100%),
         url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600') center/cover;
 }
 
 .hero-content {
-    max-width: 520px;
+    max-width: 560px;
 }
 
 .eyebrow, .section-heading span {
@@ -156,7 +160,7 @@ nav a {
 
 .section-heading {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .section-heading h2 {
@@ -167,6 +171,53 @@ nav a {
 
 .section-heading p {
     color: #96766d;
+}
+
+.catalogue-tools {
+    margin-bottom: 25px;
+}
+
+#product-search {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #ead6d0;
+    border-radius: 12px;
+    background: white;
+    outline: none;
+    margin-bottom: 18px;
+}
+
+#product-search:focus {
+    border-color: #cf285a;
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.filter-button {
+    padding: 9px 15px;
+    border: 1px solid #f0d6db;
+    border-radius: 25px;
+    background: white;
+    color: #8b4058;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.filter-button:hover, .filter-button.active {
+    background: #cf285a;
+    color: white;
+    border-color: #cf285a;
+}
+
+.product-count {
+    color: #96766d;
+    font-size: 13px;
+    margin-bottom: 15px;
 }
 
 .cake-grid {
@@ -182,6 +233,7 @@ nav a {
     box-shadow: 0 5px 20px #5a2d2012;
     border: 1px solid #f4e4df;
     transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
 }
 
 .cake-card:hover {
@@ -194,6 +246,7 @@ nav a {
     height: 190px;
     object-fit: cover;
     display: block;
+    background: #fff0f1;
 }
 
 .cake-info {
@@ -213,6 +266,30 @@ nav a {
     padding: 5px 12px;
     margin: 10px 0;
     font-size: 12px;
+}
+
+.description {
+    color: #80675f;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 12px;
+}
+
+.ingredients {
+    color: #765a51;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.ingredients summary {
+    cursor: pointer;
+    color: #b72a53;
+    font-weight: 700;
+}
+
+.ingredients ul {
+    padding: 10px 0 0 20px;
+    line-height: 1.7;
 }
 
 .price {
@@ -235,6 +312,57 @@ nav a {
 
 .add-button:hover, .checkout-button:hover {
     background: #a91d48;
+}
+
+.cake-details {
+    margin-top: 40px;
+    padding: 25px;
+    background: #fff8f5;
+    border-radius: 16px;
+    scroll-margin-top: 100px;
+}
+
+.selected-cake-card {
+    margin-bottom: 35px;
+}
+
+.selected-cake-card img {
+    width: 100%;
+    max-width: 450px;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.selected-cake-card h2,
+.recommendation-section h2 {
+    color: #8b4058;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+.selected-cake-card h3 {
+    margin: 20px 0 8px;
+}
+
+.selected-cake-card p,
+.selected-cake-card li {
+    line-height: 1.7;
+}
+
+.selected-cake-card ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.recommendation-section {
+    margin-top: 35px;
+}
+
+.recommendation-section > p {
+    color: #96766d;
+    margin-bottom: 20px;
 }
 
 .cart-panel {
@@ -286,6 +414,7 @@ nav a {
 .cart-row {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 10px;
     padding: 10px 0;
     border-bottom: 1px solid #f5e8e4;
@@ -357,7 +486,7 @@ footer p {
     color: #ffc1d0;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
     .shop-layout {
         grid-template-columns: 1fr;
     }
@@ -396,5 +525,17 @@ footer p {
 
     .cake-grid {
         grid-template-columns: 1fr;
+    }
+
+    .shop-layout {
+        padding: 35px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .cake-details {
+        padding: 18px;
     }
 }

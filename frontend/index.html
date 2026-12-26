@@ -4,51 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SweetCrumbs | Cake Shop</title>
+    <title>SweetCrumbs | Vegetarian Party Food</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="navbar">
     <a class="logo" href="#home">
-        🧁 <span>SweetCrumbs<small>CAKE SHOP</small></span>
+        🧁 <span>SweetCrumbs<small>VEGETARIAN FOOD & TREATS</small></span>
     </a>
 
     <nav>
         <a href="#home">Home</a>
-        <a href="#cakes">Our Cakes</a>
+        <a href="#products">Our Menu</a>
         <a href="#cart">🛒 My Cart <span id="cart-count">0</span></a>
     </nav>
 </header>
 
 <section class="hero" id="home">
     <div class="hero-content">
-        <span class="eyebrow">MADE WITH LOVE, BAKED WITH JOY</span>
-        <h1>Life is sweeter<br>with <span>cake!</span></h1>
-        <p>Freshly baked cakes, made with the finest ingredients to make your special moments sweeter.</p>
-        <a class="shop-button" href="#cakes">Shop Our Cakes →</a>
+        <span class="eyebrow">MADE WITH LOVE, SERVED WITH JOY</span>
+        <h1>Delicious moments<br>for <span>every occasion!</span></h1>
+        <p>
+            From celebration cakes to tasty starters and complete meals,
+            discover delicious vegetarian food for your special moments.
+        </p>
+        <a class="shop-button" href="#products">Explore Our Menu →</a>
     </div>
 </section>
 
 <section class="benefits">
     <div>🚚 <span><b>Fast Delivery</b><small>Fresh and on time</small></span></div>
-    <div>🌿 <span><b>Premium Ingredients</b><small>Only the best for you</small></span></div>
+    <div>🌿 <span><b>Vegetarian Menu</b><small>Vegetarian food choices</small></span></div>
     <div>♡ <span><b>Made with Love</b><small>For every occasion</small></span></div>
 </section>
 
-<main class="shop-layout" id="cakes">
+<main class="shop-layout" id="products">
+
     <section class="products-section">
+
         <div class="section-heading">
             <span>OUR SPECIAL COLLECTION</span>
-            <h2>Find Your Favourite Cake</h2>
-            <p>A little sweetness makes every day special.</p>
+            <h2>Explore Our Menu</h2>
+            <p>Find something delicious for every craving and celebration.</p>
         </div>
 
-        <div id="cake-list" class="cake-grid">
-            <p>Loading our delicious cakes...</p>
+        <div class="catalogue-tools">
+            <input
+                type="search"
+                id="product-search"
+                placeholder="Search cakes, starters, meals..."
+                aria-label="Search products"
+            >
+
+            <div class="category-filters" id="category-filters">
+                <button class="filter-button active" data-category="All">All</button>
+                <button class="filter-button" data-category="Cakes">Cakes</button>
+                <button class="filter-button" data-category="Desserts">Desserts</button>
+                <button class="filter-button" data-category="Starters">Starters</button>
+                <button class="filter-button" data-category="Fast Food">Fast Food</button>
+                <button class="filter-button" data-category="Main Course">Main Course</button>
+                <button class="filter-button" data-category="Beverages">Beverages</button>
+            </div>
         </div>
+
+        <div id="product-count" class="product-count"></div>
+
+        <div id="cake-list" class="cake-grid">
+            <p>Loading our delicious menu...</p>
+        </div>
+
+        <section id="cake-details" class="cake-details" hidden>
+            <div id="selected-cake"></div>
+
+            <div class="recommendation-section">
+                <h2>You May Also Like ❤️</h2>
+                <p>Discover more delicious items from SweetCrumbs.</p>
+                <div id="recommended-cakes" class="cake-grid"></div>
+            </div>
+        </section>
+
     </section>
 
     <aside class="cart-panel" id="cart">
@@ -59,8 +98,8 @@
 
         <div id="cart-items" class="cart-items">
             <div class="empty-cart">
-                <span>🛍️</span>
-                <p>Your cart is waiting for something sweet!</p>
+                <span>🛒</span>
+                <p>Your cart is waiting for something delicious!</p>
             </div>
         </div>
 
@@ -72,14 +111,18 @@
         <button class="checkout-button" onclick="checkout()">
             Proceed to Checkout →
         </button>
-        <small class="cart-note">Payment will be simulated in our learning project.</small>
+
+        <small class="cart-note">
+            Payment will be simulated in our learning project.
+        </small>
     </aside>
+
 </main>
 
 <footer>
     <h2>SweetCrumbs 🧁</h2>
-    <p>Life is better with cake!</p>
-    <small>© 2026 SweetCrumbs Cake Shop</small>
+    <p>Delicious food. Happy moments.</p>
+    <small>© 2026 SweetCrumbs Vegetarian Food & Treats</small>
 </footer>
 
 <script src="script.js"></script>
