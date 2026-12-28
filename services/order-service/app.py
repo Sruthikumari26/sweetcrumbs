@@ -1,4 +1,4 @@
-
+import os
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from datetime import datetime
@@ -20,7 +20,10 @@ CORS(
 )
 
 DATABASE = "orders.db"
-CART_API = "http://cart-service:5002/cart"
+CART_API = os.getenv(
+    "CART_API_URL",
+    "http://127.0.0.1:5002/cart"
+)
 
 ALLOWED_STATUSES = [
     "Order Placed",
