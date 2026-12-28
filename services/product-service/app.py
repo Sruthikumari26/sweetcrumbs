@@ -296,4 +296,7 @@ if __name__ == "__main__":
         port=5001,
         debug=False
     )
+<<<<<<< HEAD
 
+=======
+>>>>>>> d445dc1 (Fix SonarQube duplicate string issues)
