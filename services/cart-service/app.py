@@ -28,7 +28,6 @@ PRODUCT_API = os.getenv(
 cart = []
 
 
-# Validate product ID and quantity
 def validate_cart_request(data):
     if not data or "product_id" not in data:
         return None, None, (jsonify({
@@ -59,14 +58,12 @@ def validate_cart_request(data):
     return product_id, quantity, None
 
 
-# Get product details from Product Service
 def get_product_from_service(product_id):
     try:
         response = requests.get(
             f"{PRODUCT_API}/{product_id}",
             timeout=5
         )
-
         response.raise_for_status()
         return response.json(), None
 
@@ -89,7 +86,6 @@ def get_product_from_service(product_id):
         }), 503)
 
 
-# Add product or update its quantity
 def add_product_to_cart(product, quantity):
     for item in cart:
         if item["id"] == product["id"]:
@@ -215,4 +211,3 @@ if __name__ == "__main__":
         port=5002,
         debug=False
     )
-
