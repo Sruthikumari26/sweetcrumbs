@@ -7,17 +7,15 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application files
-COPY . .
+# Copy only application code
+COPY app.py .
 
-# Create a non-root user
+# Create non-root user
 RUN useradd --create-home appuser \
     && chown -R appuser:appuser /app
 
-# Run as non-root
 USER appuser
 
 EXPOSE 5002
 
 CMD ["python", "app.py"]
-
