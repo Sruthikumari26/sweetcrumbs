@@ -3,7 +3,6 @@ pipeline {
     agent any
 
     stages {
-
         stage("code") {
             steps {
                 git branch: "main",
@@ -15,11 +14,8 @@ pipeline {
             steps {
                 sh '''
                     python3 -m venv .venv
-
                     .venv/bin/python -m pip install --upgrade pip
-
                     .venv/bin/python -m pip install pytest pytest-cov
-
                     .venv/bin/python -m pip install -r services/cart-service/requirements.txt
                     .venv/bin/python -m pip install -r services/order-service/requirements.txt
                     .venv/bin/python -m pip install -r services/product-service/requirements.txt
@@ -39,7 +35,6 @@ pipeline {
             steps {
                 script {
                     def scannerHome = tool 'mysonar'
-
                     withSonarQubeEnv('mysonar') {
                         sh """
                             ${scannerHome}/bin/sonar-scanner \
@@ -83,13 +78,10 @@ pipeline {
                     ) {
                         sh 'docker tag cartservice:latest sruthikumari94/cart-service:sweetcrumbs'
                         sh 'docker push sruthikumari94/cart-service:sweetcrumbs'
-
                         sh 'docker tag productservice:latest sruthikumari94/product-service:sweetcrumbs'
                         sh 'docker push sruthikumari94/product-service:sweetcrumbs'
-
                         sh 'docker tag orderservice:latest sruthikumari94/order-service:sweetcrumbs'
                         sh 'docker push sruthikumari94/order-service:sweetcrumbs'
-
                         sh 'docker tag bakery:latest sruthikumari94/sweetcrumbs:latest'
                         sh 'docker push sruthikumari94/sweetcrumbs:latest'
                     }
@@ -117,3 +109,4 @@ pipeline {
         }
     }
 }
+
