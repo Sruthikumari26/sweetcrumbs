@@ -2,9 +2,9 @@ FROM nginx:alpine
 
 WORKDIR /usr/share/nginx/html
 
-COPY index.html .
-COPY script.js .
-COPY style.css .
+COPY --chown=nginx:nginx index.html .
+COPY --chown=nginx:nginx script.js .
+COPY --chown=nginx:nginx style.css .
 
 EXPOSE 80
 
