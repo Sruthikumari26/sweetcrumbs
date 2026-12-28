@@ -1,20 +1,22 @@
-
 import os
-import requests
-
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
+
+FRONTEND_ORIGIN = os.getenv(
+    "FRONTEND_ORIGIN",
+    "http://localhost"
+)
 
 CORS(
     app,
     resources={
         r"/*": {
-            "origins": [
-                "http://localhost",
-                "http://127.0.0.1"
-            ]
+            "origins": [FRONTEND_ORIGIN],
+            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+            "allow_headers": ["Content-Type", "Authorization"],
+            "supports_credentials": False
         }
     }
 )
