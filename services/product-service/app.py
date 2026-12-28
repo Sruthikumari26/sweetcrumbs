@@ -1,8 +1,9 @@
-
+```python
 from flask import Flask, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
+
 CORS(
     app,
     resources={
@@ -14,6 +15,18 @@ CORS(
         }
     }
 )
+
+# Reusable ingredient constants
+BAKING_POWDER = "Baking powder"
+ALL_PURPOSE_FLOUR = "All-purpose flour"
+COCOA_POWDER = "Cocoa powder"
+VANILLA_EXTRACT = "Vanilla extract"
+SOY_SAUCE = "Soy sauce"
+
+# Reusable category constants
+FAST_FOOD = "Fast Food"
+MAIN_COURSE = "Main Course"
+
 
 # Complete vegetarian party food menu
 products = [
@@ -28,7 +41,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "A rich and moist eggless chocolate sponge layered with smooth chocolate ganache and finished with a glossy chocolate coating.",
-        "ingredients": ["All-purpose flour", "Cocoa powder", "Sugar", "Milk", "Butter", "Dark chocolate", "Fresh cream", "Baking powder"]
+        "ingredients": [ALL_PURPOSE_FLOUR, COCOA_POWDER, "Sugar", "Milk", "Butter", "Dark chocolate", "Fresh cream", BAKING_POWDER]
     },
     {
         "id": 2,
@@ -38,7 +51,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "A soft eggless vanilla sponge layered with fresh strawberry filling and light whipped cream.",
-        "ingredients": ["All-purpose flour", "Sugar", "Milk", "Butter", "Fresh strawberries", "Whipping cream", "Vanilla extract", "Baking powder"]
+        "ingredients": [ALL_PURPOSE_FLOUR, "Sugar", "Milk", "Butter", "Fresh strawberries", "Whipping cream", VANILLA_EXTRACT, BAKING_POWDER]
     },
     {
         "id": 3,
@@ -48,7 +61,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "A light and fluffy eggless vanilla sponge covered with smooth vanilla buttercream.",
-        "ingredients": ["All-purpose flour", "Sugar", "Milk", "Butter", "Vanilla extract", "Baking powder", "Salt"]
+        "ingredients": [ALL_PURPOSE_FLOUR, "Sugar", "Milk", "Butter", VANILLA_EXTRACT, BAKING_POWDER, "Salt"]
     },
     {
         "id": 4,
@@ -58,7 +71,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "An eggless chocolate sponge layered with whipped cream and cherry filling, decorated with chocolate shavings.",
-        "ingredients": ["All-purpose flour", "Cocoa powder", "Sugar", "Milk", "Butter", "Whipping cream", "Cherries", "Chocolate shavings", "Baking powder"]
+        "ingredients": [ALL_PURPOSE_FLOUR, COCOA_POWDER, "Sugar", "Milk", "Butter", "Whipping cream", "Cherries", "Chocolate shavings", BAKING_POWDER]
     },
 
     # ---------------- DESSERTS ----------------
@@ -71,7 +84,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "A rich, fudgy eggless chocolate brownie with a soft centre and delicious chocolate flavour.",
-        "ingredients": ["Dark chocolate", "All-purpose flour", "Sugar", "Butter", "Cocoa powder", "Milk", "Baking powder"]
+        "ingredients": ["Dark chocolate", ALL_PURPOSE_FLOUR, "Sugar", "Butter", COCOA_POWDER, "Milk", BAKING_POWDER]
     },
     {
         "id": 6,
@@ -81,7 +94,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "A soft eggless donut covered with smooth chocolate glaze.",
-        "ingredients": ["All-purpose flour", "Milk", "Sugar", "Butter", "Yeast", "Chocolate glaze"]
+        "ingredients": [ALL_PURPOSE_FLOUR, "Milk", "Sugar", "Butter", "Yeast", "Chocolate glaze"]
     },
     {
         "id": 7,
@@ -91,7 +104,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "Soft eggless vanilla cupcakes topped with creamy vanilla frosting.",
-        "ingredients": ["All-purpose flour", "Sugar", "Milk", "Butter", "Vanilla extract", "Baking powder"]
+        "ingredients": [ALL_PURPOSE_FLOUR, "Sugar", "Milk", "Butter", VANILLA_EXTRACT, BAKING_POWDER]
     },
 
     # ---------------- STARTERS ----------------
@@ -114,7 +127,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "Crispy rolls filled with seasoned vegetables and served with a tangy dipping sauce.",
-        "ingredients": ["Cabbage", "Carrot", "Capsicum", "Spring roll sheets", "Soy sauce", "Seasonings"]
+        "ingredients": ["Cabbage", "Carrot", "Capsicum", "Spring roll sheets", SOY_SAUCE, "Seasonings"]
     },
     {
         "id": 10,
@@ -134,7 +147,7 @@ products = [
         "available": True,
         "vegetarian": True,
         "description": "Crispy pastry filled with spiced potatoes and green peas.",
-        "ingredients": ["All-purpose flour", "Potatoes", "Green peas", "Green chillies", "Spices", "Cooking oil"]
+        "ingredients": [ALL_PURPOSE_FLOUR, "Potatoes", "Green peas", "Green chillies", "Spices", "Cooking oil"]
     },
 
     # ---------------- FAST FOOD ----------------
@@ -143,7 +156,7 @@ products = [
         "id": 12,
         "name": "Margherita Pizza",
         "price": 250,
-        "category": "Fast Food",
+        "category": FAST_FOOD,
         "available": True,
         "vegetarian": True,
         "description": "A classic pizza topped with tomato sauce, mozzarella cheese and fresh herbs.",
@@ -153,7 +166,7 @@ products = [
         "id": 13,
         "name": "Veg Burger",
         "price": 140,
-        "category": "Fast Food",
+        "category": FAST_FOOD,
         "available": True,
         "vegetarian": True,
         "description": "A delicious vegetable patty burger with fresh lettuce, tomato and creamy sauce.",
@@ -163,17 +176,17 @@ products = [
         "id": 14,
         "name": "White Sauce Pasta",
         "price": 220,
-        "category": "Fast Food",
+        "category": FAST_FOOD,
         "available": True,
         "vegetarian": True,
         "description": "Creamy pasta tossed with vegetables, white sauce and Italian herbs.",
-        "ingredients": ["Pasta", "Milk", "Butter", "All-purpose flour", "Cheese", "Capsicum", "Sweet corn", "Herbs"]
+        "ingredients": ["Pasta", "Milk", "Butter", ALL_PURPOSE_FLOUR, "Cheese", "Capsicum", "Sweet corn", "Herbs"]
     },
     {
         "id": 15,
         "name": "Veg Sandwich",
         "price": 120,
-        "category": "Fast Food",
+        "category": FAST_FOOD,
         "available": True,
         "vegetarian": True,
         "description": "Fresh bread filled with crunchy vegetables, cheese and vegetarian spread.",
@@ -186,7 +199,7 @@ products = [
         "id": 16,
         "name": "Veg Biryani",
         "price": 200,
-        "category": "Main Course",
+        "category": MAIN_COURSE,
         "available": True,
         "vegetarian": True,
         "description": "Fragrant basmati rice cooked with fresh vegetables, herbs and aromatic Indian spices.",
@@ -196,7 +209,7 @@ products = [
         "id": 17,
         "name": "Paneer Butter Masala",
         "price": 240,
-        "category": "Main Course",
+        "category": MAIN_COURSE,
         "available": True,
         "vegetarian": True,
         "description": "Soft paneer cubes cooked in a rich and creamy tomato-based gravy.",
@@ -206,21 +219,21 @@ products = [
         "id": 18,
         "name": "Veg Fried Rice",
         "price": 170,
-        "category": "Main Course",
+        "category": MAIN_COURSE,
         "available": True,
         "vegetarian": True,
         "description": "Fluffy rice stir-fried with fresh vegetables and mild seasonings.",
-        "ingredients": ["Rice", "Carrot", "Beans", "Capsicum", "Spring onion", "Soy sauce"]
+        "ingredients": ["Rice", "Carrot", "Beans", "Capsicum", "Spring onion", SOY_SAUCE]
     },
     {
         "id": 19,
         "name": "Veg Hakka Noodles",
         "price": 180,
-        "category": "Main Course",
+        "category": MAIN_COURSE,
         "available": True,
         "vegetarian": True,
         "description": "Delicious noodles tossed with crunchy vegetables and Chinese-style sauces.",
-        "ingredients": ["Vegetarian noodles", "Cabbage", "Carrot", "Capsicum", "Soy sauce", "Garlic"]
+        "ingredients": ["Vegetarian noodles", "Cabbage", "Carrot", "Capsicum", SOY_SAUCE, "Garlic"]
     },
 
     # ---------------- BEVERAGES ----------------
@@ -283,3 +296,4 @@ if __name__ == "__main__":
         port=5001,
         debug=False
     )
+```
