@@ -8,6 +8,7 @@ import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CART_SERVICE_PATH = PROJECT_ROOT / "services" / "cart-service"
+CHOCLATE_TRUFFLE_CAKE = "Chocolate Truffle Cake"
 
 sys.path.insert(0, str(CART_SERVICE_PATH))
 
@@ -37,7 +38,7 @@ def client():
 def mock_product(product_id=1, available=True):
     return {
         "id": product_id,
-        "name": "Chocolate Truffle Cake",
+        "name": {CHOCLATE_TRUFFLE_CAKE},
         "price": 650,
         "available": available
     }
@@ -187,7 +188,7 @@ def test_product_service_unavailable(mock_get, client):
 def test_remove_product(client):
     cart_app.cart.append({
         "id": 1,
-        "name": "Chocolate Truffle Cake",
+        "name": {CHOCLATE_TRUFFLE_CAKE},
         "price": 650,
         "quantity": 2
     })
@@ -201,7 +202,7 @@ def test_remove_product(client):
 def test_clear_cart(client):
     cart_app.cart.append({
         "id": 1,
-        "name": "Chocolate Truffle Cake",
+        "name": {CHOCLATE_TRUFFLE_CAKE},
         "price": 650,
         "quantity": 2
     })
@@ -216,7 +217,7 @@ def test_clear_cart(client):
 def test_update_cart_quantity(client):
     cart_app.cart.append({
         "id": 1,
-        "name": "Chocolate Truffle Cake",
+        "name": {CHOCLATE_TRUFFLE_CAKE},
         "price": 650,
         "quantity": 2
     })
@@ -262,7 +263,7 @@ def test_cart_total(client):
     cart_app.cart.extend([
         {
             "id": 1,
-            "name": "Chocolate Truffle Cake",
+            "name": {CHOCLATE_TRUFFLE_CAKE},
             "price": 650,
             "quantity": 2
         },
