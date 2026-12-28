@@ -1,7 +1,11 @@
-FROM python:3.12.16-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-EXPOSE 5000
-CMD ["python","app.py"]
+FROM nginx:alpine
+
+WORKDIR /usr/share/nginx/html
+
+COPY index.html .
+COPY script.js .
+COPY style.css .
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
