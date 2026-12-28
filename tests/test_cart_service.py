@@ -38,7 +38,7 @@ def client():
 def mock_product(product_id=1, available=True):
     return {
         "id": product_id,
-        "name": {CHOCLATE_TRUFFLE_CAKE},
+        "name": CHOCLATE_TRUFFLE_CAKE,
         "price": 650,
         "available": available
     }
@@ -188,7 +188,7 @@ def test_product_service_unavailable(mock_get, client):
 def test_remove_product(client):
     cart_app.cart.append({
         "id": 1,
-        "name": {CHOCLATE_TRUFFLE_CAKE},
+        "name": CHOCLATE_TRUFFLE_CAKE,
         "price": 650,
         "quantity": 2
     })
@@ -202,7 +202,7 @@ def test_remove_product(client):
 def test_clear_cart(client):
     cart_app.cart.append({
         "id": 1,
-        "name": {CHOCLATE_TRUFFLE_CAKE},
+        "name": CHOCLATE_TRUFFLE_CAKE,
         "price": 650,
         "quantity": 2
     })
@@ -217,7 +217,7 @@ def test_clear_cart(client):
 def test_update_cart_quantity(client):
     cart_app.cart.append({
         "id": 1,
-        "name": {CHOCLATE_TRUFFLE_CAKE},
+        "name": CHOCLATE_TRUFFLE_CAKE,
         "price": 650,
         "quantity": 2
     })
@@ -263,7 +263,7 @@ def test_cart_total(client):
     cart_app.cart.extend([
         {
             "id": 1,
-            "name": {CHOCLATE_TRUFFLE_CAKE},
+            "name": CHOCLATE_TRUFFLE_CAKE,
             "price": 650,
             "quantity": 2
         },
