@@ -1,12 +1,15 @@
+```python
 import os
-from flask import Flask, jsonify, request
-from flask_cors import CORS
-from datetime import datetime
 import sqlite3
 import uuid
 import requests
 
+from datetime import datetime
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+
 app = Flask(__name__)
+
 CORS(
     app,
     resources={
@@ -20,6 +23,10 @@ CORS(
 )
 
 DATABASE = "orders.db"
+
+# SQL query constants
+SELECT_ORDER_BY_ID = "SELECT * FROM orders WHERE order_id = ?"
+
 CART_API = os.getenv(
     "CART_API_URL",
     "http://127.0.0.1:5002/cart"
@@ -139,7 +146,7 @@ def save_order(items):
         connection.commit()
 
         order = connection.execute(
-            "SELECT * FROM orders WHERE order_id = ?",
+            SELECT_ORDER_BY_ID,
             (order_id,)
         ).fetchone()
 
@@ -212,7 +219,7 @@ def get_order(order_id):
     connection = get_db_connection()
 
     order = connection.execute(
-        "SELECT * FROM orders WHERE order_id = ?",
+        SELECT_ORDER_BY_ID,
         (order_id,)
     ).fetchone()
 
@@ -259,7 +266,6 @@ def create_order():
 
 @app.route("/orders/from-cart", methods=["POST"])
 def create_order_from_cart():
-
     try:
         response = requests.get(CART_API, timeout=5)
         response.raise_for_status()
@@ -342,7 +348,7 @@ def update_order_status(order_id):
         }), 404
 
     order = connection.execute(
-        "SELECT * FROM orders WHERE order_id = ?",
+        SELECT_ORDER_BY_ID,
         (order_id,)
     ).fetchone()
 
@@ -358,9 +364,11 @@ def update_order_status(order_id):
 # Initialize database when application starts
 initialize_database()
 
+
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
         port=5003,
         debug=False
     )
+```
