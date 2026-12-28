@@ -4,23 +4,20 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 
-FRONTEND_ORIGIN = os.getenv(
-    "FRONTEND_ORIGIN",
-    "http://localhost"
-)
-
 CORS(
     app,
     resources={
         r"/*": {
-            "origins": [FRONTEND_ORIGIN],
+            "origins": [
+                "http://localhost",
+                "http://127.0.0.1"
+            ],
             "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
             "allow_headers": ["Content-Type", "Authorization"],
             "supports_credentials": False
         }
     }
 )
-
 PRODUCT_API = os.getenv(
     "PRODUCT_API_URL",
     "http://127.0.0.1:5001/products"
