@@ -7,10 +7,20 @@ import uuid
 import requests
 
 app = Flask(__name__)
-CORS(app)
+CORS(
+    app,
+    resources={
+        r"/*": {
+            "origins": [
+                "http://localhost",
+                "http://127.0.0.1"
+            ]
+        }
+    }
+)
 
 DATABASE = "orders.db"
-CART_API = "http://127.0.0.1:5002/cart"
+CART_API = "http://cart-service:5002/cart"
 
 ALLOWED_STATUSES = [
     "Order Placed",
@@ -345,6 +355,9 @@ def update_order_status(order_id):
 # Initialize database when application starts
 initialize_database()
 
-
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5003, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5003,
+        debug=False
+    )
