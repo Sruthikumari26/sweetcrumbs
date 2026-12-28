@@ -66,3 +66,5 @@ pipeline{
                        kubectl get pods -n webapps '''
             }
         }
+    }
+}
