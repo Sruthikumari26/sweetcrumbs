@@ -3,7 +3,17 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app)
+CORS(
+    app,
+    resources={
+        r"/*": {
+            "origins": [
+                "http://localhost",
+                "http://127.0.0.1"
+            ]
+        }
+    }
+)
 
 # Complete vegetarian party food menu
 products = [
@@ -268,4 +278,8 @@ def get_product(product_id):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5001,
+        debug=False
+    )
