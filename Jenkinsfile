@@ -18,7 +18,7 @@ pipeline{
       }
       stage("qualitygates"){
         steps{
-          waitForQualityGate abortPipeline: true '
+          waitForQualityGate abortPipeline: true
         }
       }
       stage("images"){
