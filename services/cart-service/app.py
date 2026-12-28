@@ -1,9 +1,12 @@
+```python
+import os
+import requests
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-import requests
 
 app = Flask(__name__)
+
 CORS(
     app,
     resources={
@@ -16,10 +19,89 @@ CORS(
     }
 )
 
-PRODUCT_API = "http://127.0.0.1:5001/products"
+PRODUCT_API = os.getenv(
+    "PRODUCT_API_URL",
+    "http://127.0.0.1:5001/products"
+)
 
-# Temporary cart storage
+# Temporary in-memory cart storage
 cart = []
+
+
+# Validate product ID and quantity
+def validate_cart_request(data):
+    if not data or "product_id" not in data:
+        return None, None, (jsonify({
+            "error": "product_id is required"
+        }), 400)
+
+    product_id = data["product_id"]
+    quantity = data.get("quantity", 1)
+
+    if (
+        not isinstance(product_id, int)
+        or isinstance(product_id, bool)
+        or product_id <= 0
+    ):
+        return None, None, (jsonify({
+            "error": "Invalid product_id"
+        }), 400)
+
+    if (
+        not isinstance(quantity, int)
+        or isinstance(quantity, bool)
+        or quantity <= 0
+    ):
+        return None, None, (jsonify({
+            "error": "Quantity must be a positive integer"
+        }), 400)
+
+    return product_id, quantity, None
+
+
+# Get product details from Product Service
+def get_product_from_service(product_id):
+    try:
+        response = requests.get(
+            f"{PRODUCT_API}/{product_id}",
+            timeout=5
+        )
+
+        response.raise_for_status()
+        return response.json(), None
+
+    except requests.HTTPError as error:
+        if (
+            error.response is not None
+            and error.response.status_code == 404
+        ):
+            return None, (jsonify({
+                "error": "Product not found"
+            }), 404)
+
+        return None, (jsonify({
+            "error": "Product Service returned an error"
+        }), 502)
+
+    except requests.RequestException:
+        return None, (jsonify({
+            "error": "Product Service is unavailable"
+        }), 503)
+
+
+# Add product or update its quantity
+def add_product_to_cart(product, quantity):
+    for item in cart:
+        if item["id"] == product["id"]:
+            item["quantity"] += quantity
+            return
+
+    cart.append({
+        "id": product["id"],
+        "name": product["name"],
+        "price": product["price"],
+        "quantity": quantity
+    })
 
 
 @app.route("/health", methods=["GET"])
@@ -44,89 +126,24 @@ def get_cart():
 
 @app.route("/cart/add", methods=["POST"])
 def add_to_cart():
+    data = request.get_json(silent=True)
 
-    data = request.get_json()
+    product_id, quantity, error = validate_cart_request(data)
 
-    if not data or "product_id" not in data:
-        return jsonify({
-            "error": "product_id is required"
-        }), 400
+    if error:
+        return error
 
-    product_id = data["product_id"]
-    quantity = data.get("quantity", 1)
+    product, error = get_product_from_service(product_id)
 
-    # Validate product ID
-    if (
-        not isinstance(product_id, int)
-        or isinstance(product_id, bool)
-        or product_id <= 0
-    ):
-        return jsonify({
-            "error": "Invalid product_id"
-        }), 400
+    if error:
+        return error
 
-    # Validate quantity
-    if (
-        not isinstance(quantity, int)
-        or isinstance(quantity, bool)
-        or quantity <= 0
-    ):
-        return jsonify({
-            "error": "Quantity must be a positive integer"
-        }), 400
-
-    # Communicate with Product Service
-    try:
-        response = requests.get(
-            f"{PRODUCT_API}/{product_id}",
-            timeout=5
-        )
-
-        response.raise_for_status()
-        product = response.json()
-
-    except requests.HTTPError as error:
-
-        # Product does not exist
-        if (
-            error.response is not None
-            and error.response.status_code == 404
-        ):
-            return jsonify({
-                "error": "Product not found"
-            }), 404
-
-        # Other HTTP errors
-        return jsonify({
-            "error": "Product Service returned an error"
-        }), 502
-
-    except requests.RequestException:
-        return jsonify({
-            "error": "Product Service is unavailable"
-        }), 503
-
-    # Check whether product is available
     if not product.get("available", False):
         return jsonify({
             "error": "Product is not available"
         }), 400
 
-    # Check whether product already exists in cart
-    for item in cart:
-
-        if item["id"] == product_id:
-
-            item["quantity"] += quantity
-            break
-
-    else:
-        cart.append({
-            "id": product["id"],
-            "name": product["name"],
-            "price": product["price"],
-            "quantity": quantity
-        })
+    add_product_to_cart(product, quantity)
 
     return jsonify({
         "message": "Product added to cart",
@@ -136,7 +153,6 @@ def add_to_cart():
 
 @app.route("/cart/remove/<int:product_id>", methods=["DELETE"])
 def remove_from_cart(product_id):
-
     global cart
 
     cart = [
@@ -152,7 +168,6 @@ def remove_from_cart(product_id):
 
 @app.route("/cart/clear", methods=["DELETE"])
 def clear_cart():
-
     cart.clear()
 
     return jsonify({
@@ -162,8 +177,7 @@ def clear_cart():
 
 @app.route("/cart/update/<int:product_id>", methods=["PUT"])
 def update_cart_quantity(product_id):
-
-    data = request.get_json()
+    data = request.get_json(silent=True)
 
     if not data or "quantity" not in data:
         return jsonify({
@@ -199,5 +213,6 @@ if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
         port=5002,
-        debug=True
+        debug=False
     )
+```
