@@ -1,4 +1,4 @@
-```python
+
 from flask import Flask, jsonify
 from flask_cors import CORS
 
@@ -296,4 +296,4 @@ if __name__ == "__main__":
         port=5001,
         debug=False
     )
-```
+
